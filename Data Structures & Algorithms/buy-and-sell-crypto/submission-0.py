@@ -1,13 +1,18 @@
 class Solution:
     def maxProfit(self, prices: List[int]) -> int:
-        i=0
+        #i --mini  stock
+        mini=prices[0]
+        # j-iterate over all stock
+        maxi_profit=0
         j=0
-        mini=float('inf')
-        maxi=0
-        while(i<len(prices)):
-            mini=min(mini,prices[i])
-            diff=prices[i]-mini
-            maxi=max(maxi,diff)
-            i+=1
-        return maxi
+        while(j<len(prices)):
+            mini=min(mini,prices[j])
+            if prices[j]>mini :
+                profit=prices[j]-mini
+                maxi_profit=max(maxi_profit ,profit)
+            j+=1
+                
+        return maxi_profit
+
+
         

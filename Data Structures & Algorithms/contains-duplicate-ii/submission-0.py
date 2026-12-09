@@ -2,14 +2,18 @@ class Solution:
     def containsNearbyDuplicate(self, nums: List[int], k: int) -> bool:
         i=0
         j=0
-        if k==1 :
-            return False
-        while(j<len(nums)):
-            if(j-i > k):
+        seen=set()
+        while(j <  len(nums)):
+            if abs(i-j)>k:
+                seen.remove(nums[i])
                 i+=1
-            if nums[i]==nums[j]:
+            if nums[j] in seen:
                 return True
+            seen.add(nums[j])
             j+=1
         return False
-            
+
+
+
+
         
